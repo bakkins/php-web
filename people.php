@@ -7,25 +7,77 @@
 </head>
 <body>
     <?php
-        $people = [
-            [
-                "name" => "Robert",
-                "email" => "robertbest@mail.ru",
-                "prglang" => "C++",
-            ],
+        class Person {
+            private $name;
+            private $email;
+            private $programmingLanguages;
 
-            [
-                "name" => "Maxim",
-                "email" => "sigma2t@roblox.com",
-                "prglang" => "Java",
-            ],
+            public function __construct($name, $email, $programmingLanguages = []) {
+                $this->name = $name;
+                $this->email = $email;
+                $this->programmingLanguages = $programmingLanguages;
 
-            [
-                "name" => "Uljan",
-                "email" => "byob@gmail.com",
-                "prglang" => "Python",
-            ]
-        ];
+            }
+
+            public function getName() {
+                return $this->name;
+            }
+
+            public function setName($name) {
+                $this->name = $name;
+            }
+
+            public function getEmail() {
+                return $this->email;
+            }
+
+            public function setEmail($email) {
+                $this->email = $email;
+            }
+
+            public function getProgrammingLanguages() {
+                return $this->programmingLanguages;
+            }
+
+            public function setProgrammingLanguages($programmingLanguages) {
+                $this->programmingLanguages = $programmingLanguages;
+            }
+
+            public function addProgrammingLanguage($language) {
+                $this->programmingLanguages[] = $language;
+            }
+
+            public function displayInfo() {
+                echo "Name: " . $this->name . "\n";
+                echo "Email: " . $this->email . "\n";
+                echo "Programming Languages: " . $this->programmingLanguages . "\n";
+            }
+        }
+
+        class PeopleDatabase {
+            private $person;
+
+            public function __construct($person) {
+                $this->person = $person;
+            }
+
+             public function getPerson() {
+                return $this->person;
+            }
+
+            public function setPerson($person) {
+                $this->name = $person;
+            }
+
+        }
+
+    $person1 = new Person("Robert", "robertsigma@gmail.com", ["C++", "Java"]);
+    $person2 = new Person("Maxim", "adwa@gmail.com", ["Java"]);
+    $person3 = new Person("Uljan", "awd@mail.ru", ["Assembly"]);
+
+
+    print_r($people[0]);
+
     ?>
 
     <table>
@@ -34,27 +86,7 @@
             <th>Email</th>
             <th>Programming language</th>
         </tr>
-        <tr>
-            <?php   
-                foreach ($people as $i){
-                    echo "<td>",$i["name"],"</td>";
-                }
-            ?>
-        </tr>
-        <tr>
-            <?php   
-                foreach ($people as $i){
-                    echo "<td>",$i["email"],"</td>";
-                }
-            ?>
-        </tr>
-        <tr>
-            <?php   
-                foreach ($people as $i){
-                    echo "<td>",$i["prglang"],"</td>";
-                }
-            ?>
-        </tr>
+        
     </table>
 </body>
 </html>
